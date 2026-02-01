@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>For Millicent 💕</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Great+Vibes&display=swap" rel="stylesheet">
+
+<style>
+* { box-sizing: border-box; margin:0; padding:0; }
+body {
+  font-family: 'Playfair Display', serif;
+  height: 100vh;
+  overflow: hidden;
+  background: linear-gradient(135deg, #ff9a9e, #fad0c4, #fbc2eb);
+  background-size: 400% 400%;
+  animation: bgMove 12s ease infinite;
+  color: #fff;
+}
+
+@keyframes bgMove {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.slide {
+  position: absolute;
+  inset: 0;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 25px;
+}
+
+.slide.active { display:flex; }
+
+.card {
+  background: rgba(255,255,255,0.18);
+  backdrop-filter: blur(14px);
+  border-radius: 22px;
+  padding: 35px 25px;
+  max-width: 430px;
+  width: 100%;
+  box-shadow: 0 25px 50px rgba(0,0,0,0.35);
+}
+
+h1 { font-family: 'Great Vibes', cursive; font-size: clamp(2.4rem, 7vw, 3rem); margin-bottom: 15px; }
+h2 { font-size: 1.5rem; margin-bottom: 20px; }
+p { font-size:1.05rem; line-height:1.65; }
+
+button {
+  margin-top: 18px;
+  padding: 14px 26px;
+  border-radius: 30px;
+  border:none;
+  font-size:1rem;
+  cursor:pointer;
+}
+
+.yes { background: linear-gradient(135deg, #ffd700, #ffb6c1); color:#7b1e3c; font-weight:bold; }
+.no { background: rgba(255,255,255,0.35); color:#fff; }
+
+.typing { border-right:2px solid #fff; white-space:nowrap; overflow:hidden; }
+
+.heart {
+  position: absolute;
+  color: rgba(255,255,255,0.6);
+  animation: float 6s linear infinite;
+  pointer-events: none;
+}
+
+@keyframes float {
+  0% { transform: translateY(110vh) scale(0.6); opacity: 0; }
+  20% { opacity:1; }
+  100% { transform: translateY(-10vh) scale(1.2); opacity:0; }
+}
+
+#spotifyPlayBtn {
+  margin-top: 15px;
+  padding: 12px 20px;
+  font-size: 1rem;
+  border-radius: 25px;
+  cursor:pointer;
+  background: #1DB954;
+  border:none;
+  color:#fff;
+  font-weight:bold;
+}
+#spotifyFrame { width:100%; height:80px; border:none; display:none; margin-top:15px; border-radius:14px; }
+</style>
+</head>
+
+<body>
+
+<!-- SLIDES -->
+<div class="slide active" id="slide1">
+  <div class="card">
+    <h1>Hey My Love 💕</h1>
+    <p>Tap anywhere to begin</p>
+  </div>
+</div>
+
+<div class="slide" id="slide2">
+  <div class="card">
+    <h1 class="typing" id="typedName"></h1>
+    <h2>Will You Be My Valentine? 💖</h2>
+    <button id="spotifyPlayBtn">🎵 Play Love Song</button>
+    <iframe id="spotifyFrame" src="https://open.spotify.com/embed/track/1wUnuiXMMvhudmzvcCtlZP" allow="autoplay; encrypted-media"></iframe>
+  </div>
+</div>
+
+<div class="slide" id="slide3">
+  <div class="card">
+    <h2>Choose wisely 😌</h2>
+    <button class="yes" id="yesBtn">Yes 💖</button><br>
+    <button class="no" id="noBtn">No 🙈</button>
+    <p id="reaction" style="margin-top:15px;"></p>
+  </div>
+</div>
+
+<div class="slide" id="slide4">
+  <div class="card">
+    <h1>My Letter To You 💌</h1>
+    <p>
+      Millicent, from the moment you came into my life, everything around me became softer,
+      warmer, and more meaningful. You are not just special — you are rare, and loving you
+      feels like home.
+      <br><br>
+      You bring peace to my heart, joy to my days, and a kind of happiness I never knew I needed.
+      You are valued deeply, cherished endlessly, and held so close in my heart.
+      <br><br>
+      I am willing to go as far as it takes to make us work, to fight for us, and to build
+      something real and lasting. You are the best girlfriend in the world, and choosing you
+      will always be one of the easiest decisions of my life.
+      <br><br>
+      Forever yours,<br>
+      <strong>Lade 💕</strong>
+    </p>
+  </div>
+</div>
+
+<script>
+const slides = document.querySelectorAll('.slide');
+const typedName = document.getElementById('typedName');
+const yesBtn = document.getElementById('yesBtn');
+const noBtn = document.getElementById('noBtn');
+const reaction = document.getElementById('reaction');
+const spotifyBtn = document.getElementById('spotifyPlayBtn');
+const spotifyFrame = document.getElementById('spotifyFrame');
+
+let started = false;
+
+document.body.addEventListener('click', () => {
+  if(started) return;
+  started = true;
+  showSlide(1);
+  typeName();
+
+  setTimeout(() => showSlide(2), 3500);
+}, {once:true});
+
+function showSlide(index){
+  slides.forEach(s => s.classList.remove('active'));
+  slides[index].classList.add('active');
+}
+
+function typeName(){
+  const text = "Dear Millicent 💕";
+  let i=0;
+  typedName.textContent="";
+  const interval = setInterval(()=>{
+    typedName.textContent += text.charAt(i);
+    i++;
+    if(i===text.length) clearInterval(interval);
+  },120);
+}
+
+// YES / NO buttons
+yesBtn.addEventListener('click', ()=>{
+  reaction.textContent="You for touch no na 😠";
+  setTimeout(()=> showSlide(3),1500);
+});
+noBtn.addEventListener('click', ()=>{ noBtn.textContent="Please Princess 🥺"; });
+
+// Spotify play button
+spotifyBtn.addEventListener('click', ()=>{
+  spotifyFrame.style.display="block";
+  spotifyBtn.style.display="none";
+});
+
+// floating hearts
+setInterval(()=>{
+  const heart=document.createElement('div');
+  heart.className='heart';
+  heart.innerHTML='❤';
+  heart.style.left=Math.random()*100+'vw';
+  heart.style.fontSize=Math.random()*18+12+'px';
+  document.body.appendChild(heart);
+  setTimeout(()=>heart.remove(),6000);
+},500);
+</script>
+
+</body>
+</html>
